@@ -23,17 +23,25 @@ test.describe("Sommaire des projets (Japon minimal)", () => {
   });
 });
 
-test.describe("Dernier projet seul sur sa ligne", () => {
+test.describe("Dernière rangée de projets", () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
   for (const da of ["sobre", "brutal"]) {
-    test(`${da} : il prend toute la largeur de la grille`, async ({ page }) => {
+    test(`${da} : elle occupe toute la largeur de la grille`, async ({ page }) => {
       await gotoTheme(page, da, "light");
-      const widths = await page.evaluate(() => ({
-        grid: document.querySelector(".projects")!.getBoundingClientRect().width,
-        last: document.querySelector(".project:last-child")!.getBoundingClientRect().width,
-      }));
-      expect(widths.last).toBeCloseTo(widths.grid, 0);
+      const widths = await page.evaluate(() => {
+        const grid = document.querySelector(".projects")!.getBoundingClientRect();
+        const cards = [...document.querySelectorAll(".project")].map((el) =>
+          el.getBoundingClientRect(),
+        );
+        const last = cards[cards.length - 1];
+        const row = cards.filter((r) => Math.abs(r.top - last.top) < 1);
+        return {
+          grid: grid.width,
+          row: Math.max(...row.map((r) => r.right)) - Math.min(...row.map((r) => r.left)),
+        };
+      });
+      expect(widths.row).toBeCloseTo(widths.grid, 0);
     });
   }
 });
