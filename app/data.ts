@@ -207,6 +207,32 @@ export const projects: Project[] = [
     demo: "https://ghiblilist.vercel.app",
     code: "https://github.com/GoBwah40/ghiblilist",
   },
+  {
+    slug: "friends-quizz",
+    kanji: "六",
+    color: "coral",
+    name: "Friends'Quizz",
+    tagline: "Le quiz entre potes, en temps réel",
+    summary:
+      "Quiz multijoueur sur téléphone : l'hôte crée une partie, les autres la rejoignent avec un code à 6 caractères, " +
+      "et chacun écrit ses propres questions sur la bande. On ne répond jamais aux siennes, le classement tombe à la fin.",
+    highlights: [
+      "Flutter Web installable comme une appli (PWA), hébergé sur Vercel",
+      "Supabase Realtime pour synchroniser la partie, connexion anonyme sans compte",
+      "Règles d'accès en base (RLS) : seul l'hôte pilote la partie, la base corrige elle-même les réponses",
+      "Projet de 2023 repris en 2026 : passage au multijoueur en ligne et remise à niveau de Flutter",
+    ],
+    stack: ["Flutter", "Dart", "Supabase", "PostgreSQL", "PWA", "Claude Code"],
+    period: "2023 – 2026",
+    commits: 4,
+    image: {
+      src: "/projects/friends-quizz.jpg",
+      width: 1600,
+      height: 1000,
+      alt: "Trois écrans mobiles de Friends'Quizz : création d'une partie, accueil, et saisie du code pour rejoindre",
+    },
+    demo: "https://friends-quizz.vercel.app",
+  },
 ];
 
 // Année du premier dépôt (chiffres néo-brutalistes).

@@ -306,19 +306,26 @@ body {
   scroll-margin-top: 1.5rem;
 }
 
-/* Sobre, grand écran : bento. Projet phare sur toute la largeur, les trois autres en colonnes. */
+/* Sobre, grand écran : bento. Projet phare sur toute la largeur, les autres par rangées de trois. */
 @media (min-width: 1024px) {
   [data-da="sobre"] #projets {
     max-width: 80rem;
   }
   [data-da="sobre"] .projects {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* 6 colonnes : une carte en prend 2, ce qui permet une dernière rangée de deux à parts égales. */
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1.5rem;
   }
   [data-da="sobre"] .project {
     display: flex;
     flex-direction: column;
+    grid-column: span 2;
+  }
+  /* Dernière rangée de deux projets : chacun prend la moitié de la largeur. */
+  [data-da="sobre"] .project:nth-child(3n + 2):nth-last-child(2),
+  [data-da="sobre"] .project:nth-child(3n + 2):nth-last-child(2) + .project {
+    grid-column: span 3;
   }
   [data-da="sobre"] .project:first-child {
     grid-column: 1 / -1;
