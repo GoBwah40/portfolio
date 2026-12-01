@@ -1229,7 +1229,7 @@ body {
 }
 @media (min-width: 768px) {
   [data-da="brutal"] .figures {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
   }
 }
@@ -1248,6 +1248,12 @@ body {
 }
 [data-da="brutal"] .figures div:nth-child(even) {
   transform: rotate(1deg);
+}
+/* Trois chiffres sur deux colonnes : le dernier prend toute la largeur. */
+@media (max-width: 767px) {
+  [data-da="brutal"] .figures div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 [data-da="brutal"] .figures dd {
   margin: 0 0 0.25rem;
@@ -1354,9 +1360,6 @@ body {
   width: 7px;
   height: 7px;
 }
-[data-da="brutal"] .xp {
-  order: 5;
-}
 [data-da="brutal"] .stack {
   margin-top: 0;
   order: 6;
@@ -1386,26 +1389,6 @@ body {
   color: var(--ink);
   font-family: var(--f-mono);
   font-size: 0.75rem;
-}
-.xp {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 0.625rem;
-  align-items: center;
-  font-family: var(--f-mono);
-  font-size: 0.75rem;
-}
-.xp-bar {
-  height: 14px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: #fff;
-  overflow: hidden;
-}
-.xp-bar > span {
-  display: block;
-  height: 100%;
-  background: var(--ink);
 }
 
 [data-da="brutal"] .contact {

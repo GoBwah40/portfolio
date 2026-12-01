@@ -59,7 +59,6 @@ export type Project = {
   /** Technologies, sans numéro de version (« Next.js », pas « Next.js 16 »). */
   stack: string[];
   period: string;
-  commits: number;
   image: { src: string; width: number; height: number; alt: string; portrait?: boolean };
   /** Numéral japonais (DA Japon minimal). */
   kanji: string;
@@ -91,7 +90,6 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "next-intl", "Docker", "Claude Code"],
     period: "2026",
-    commits: 289,
     image: {
       src: "/projects/gaijinjob.jpg",
       width: 1600,
@@ -117,7 +115,6 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "Prisma", "Turso", "Pusher", "shadcn/ui", "Playwright"],
     period: "2026",
-    commits: 123,
     image: {
       src: "/projects/virgule.jpg",
       width: 1600,
@@ -145,7 +142,6 @@ export const projects: Project[] = [
     ],
     stack: ["TypeScript", "React", "Vite", "Vitest", "Tailwind", "Claude Code"],
     period: "2024 – 2026",
-    commits: 59,
     image: {
       src: "/projects/deckbuilder.jpg",
       width: 1600,
@@ -171,7 +167,6 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "Supabase", "Tailwind", "Vitest", "GitHub Actions"],
     period: "2026",
-    commits: 45,
     image: {
       src: "/projects/night-binder.jpg",
       width: 1600,
@@ -197,7 +192,6 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "React", "Tailwind", "TMDB API", "Playwright"],
     period: "2023 – 2026",
-    commits: 59,
     image: {
       src: "/projects/ghiblilist.jpg",
       width: 1600,
@@ -224,7 +218,6 @@ export const projects: Project[] = [
     ],
     stack: ["Flutter", "Dart", "Supabase", "PostgreSQL", "PWA", "Claude Code"],
     period: "2023 – 2026",
-    commits: 4,
     image: {
       src: "/projects/friends-quizz.jpg",
       width: 1600,
