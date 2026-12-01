@@ -5,13 +5,10 @@ import { ContactForm } from "./contact-form";
 import { ProjectIndex } from "./project-index";
 import { ThemeSwitcher } from "./theme-switcher";
 
-const totalCommits = projects.reduce((sum, p) => sum + p.commits, 0);
-const maxCommits = Math.max(...projects.map((p) => p.commits));
 const techCount = new Set(projects.flatMap((p) => p.stack)).size;
 const figures = [
   // Seuls les projets avec une démo publique comptent (Deckbuilder n'en a pas).
   { value: projects.filter((p) => p.demo).length, label: "projets en ligne", color: "sky" },
-  { value: totalCommits, label: "commits", color: "coral" },
   { value: techCount, label: "technos", color: "lime" },
   { value: firstRepoYear, label: "premier dépôt", color: "lilac" },
 ] as const;
@@ -105,10 +102,6 @@ export default function Home() {
               <div>
                 <dt>Projets</dt>
                 <dd>{projects.length}</dd>
-              </div>
-              <div>
-                <dt>Commits</dt>
-                <dd>{totalCommits}</dd>
               </div>
             </dl>
           </aside>
@@ -271,9 +264,7 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
       <div className="project-body">
         <div className="meta">
           <span>{p.tagline}</span>
-          <span>
-            {p.period} · {p.commits} commits
-          </span>
+          <span>{p.period}</span>
         </div>
         <h3>{p.name}</h3>
         <p className="summary">{p.summary}</p>
@@ -282,13 +273,6 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
             <li key={h}>{h}</li>
           ))}
         </ul>
-        <div className="xp only-brutal" aria-hidden>
-          <span>XP</span>
-          <span className="xp-bar">
-            <span style={{ width: `${Math.round((p.commits / maxCommits) * 100)}%` }} />
-          </span>
-          <span>{p.commits}</span>
-        </div>
         <ul className="stack">
           {p.stack.map((s) => (
             <li key={s}>{s}</li>
