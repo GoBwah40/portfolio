@@ -1,9 +1,18 @@
 import Image from "next/image";
-import { about, firstRepoYear, profile, projects, type Project } from "./data";
+import {
+  about,
+  experiences,
+  firstRepoYear,
+  profile,
+  projects,
+  type Experience,
+  type Project,
+} from "./data";
 import { BrandMark } from "./brand-mark";
 import { ContactForm } from "./contact-form";
 import { ProjectIndex } from "./project-index";
 import { ThemeSwitcher } from "./theme-switcher";
+import { TimelineScroll } from "./timeline-scroll";
 
 const techCount = new Set(projects.flatMap((p) => p.stack)).size;
 const figures = [
@@ -29,9 +38,10 @@ const stackMarquee = [
 
 export default function Home() {
   const contacts = [
-    { label: "GitHub", href: profile.github },
-    profile.linkedin && { label: "LinkedIn", href: profile.linkedin },
-  ].filter(Boolean) as { label: string; href: string }[];
+    { label: profile.email, href: `mailto:${profile.email}`, external: false },
+    { label: "GitHub", href: profile.github, external: true },
+    profile.linkedin && { label: "LinkedIn", href: profile.linkedin, external: true },
+  ].filter(Boolean) as { label: string; href: string; external: boolean }[];
 
   return (
     <>
@@ -76,11 +86,14 @@ export default function Home() {
             </h1>
             <p className="hero-intro">{profile.intro}</p>
             <div className="cta">
-              <a href="#projets" className="btn btn-primary">
+              <a href="#contact" className="btn btn-primary">
+                Proposer une mission
+              </a>
+              <a href="#projets" className="btn">
                 Voir les projets
               </a>
-              <a href={profile.github} className="btn" {...external}>
-                GitHub
+              <a href={profile.cv} className="btn" download>
+                Télécharger mon CV
               </a>
             </div>
           </div>
@@ -147,12 +160,7 @@ export default function Home() {
                   </div>
                 ))}
               </dl>
-              <div
-                className="about-timeline-scroll"
-                role="region"
-                aria-label="Parcours"
-                tabIndex={0}
-              >
+              <TimelineScroll label="Parcours">
                 <ol className="about-timeline">
                   {about.timeline.map((t) => (
                     <li key={t.what}>
@@ -162,9 +170,23 @@ export default function Home() {
                     </li>
                   ))}
                 </ol>
-              </div>
+              </TimelineScroll>
             </div>
           </div>
+        </section>
+
+        <section id="experience" className="section wrap">
+          <h2 className="section-label">
+            <span className="jp" aria-hidden>
+              経歴
+            </span>
+            <span className="jp-sub">Expérience</span>
+          </h2>
+          <ol className="jobs">
+            {experiences.map((x) => (
+              <JobCard key={x.company + x.period} job={x} />
+            ))}
+          </ol>
         </section>
 
         <section id="projets" className="section wrap">
@@ -216,19 +238,22 @@ export default function Home() {
                 <span className="only-brutal">On construit un truc ?</span>
               </h2>
               <p>
-                Une question sur un projet, ou envie de voir le code d&apos;un dépôt privé ?
-                Écris-moi ici.
+                Une mission freelance, une collaboration, ou envie de voir le code d&apos;un dépôt
+                privé ? Écris-moi ici.
               </p>
               <ContactForm fallbackEmail={profile.email} />
               <ul>
                 {contacts.map((c) => (
                   <li key={c.href}>
-                    <a href={c.href} className="link" {...external}>
+                    <a href={c.href} className="link" {...(c.external ? external : {})}>
                       {c.label}
                     </a>
                   </li>
                 ))}
               </ul>
+              <a href={profile.cv} className="btn contact-cv" download>
+                Télécharger mon CV
+              </a>
             </div>
           </div>
           <p className="footer">© 2026 {profile.name}</p>
@@ -247,20 +272,29 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
       <div className="project-num" aria-hidden>
         {p.kanji}
       </div>
-      <div className={`shot${p.image.portrait ? " portrait" : ""}`}>
-        <Image
-          src={p.image.src}
-          alt={p.image.alt}
-          width={p.image.width}
-          height={p.image.height}
-          sizes={
-            index === 0
-              ? "(min-width: 1024px) 720px, (min-width: 768px) 480px, 100vw"
-              : "(min-width: 1024px) 600px, (min-width: 768px) 480px, 100vw"
-          }
-          priority={index === 0}
-        />
-      </div>
+      {p.image ? (
+        <div className={`shot${p.image.portrait ? " portrait" : ""}`}>
+          <Image
+            src={p.image.src}
+            alt={p.image.alt}
+            width={p.image.width}
+            height={p.image.height}
+            sizes={
+              index === 0
+                ? "(min-width: 1024px) 720px, (min-width: 768px) 480px, 100vw"
+                : "(min-width: 1024px) 600px, (min-width: 768px) 480px, 100vw"
+            }
+            priority={index === 0}
+          />
+        </div>
+      ) : (
+        <div className="shot">
+          <div className="shot-wip">
+            <span className="shot-wip-title">Chantier en cours</span>
+            <span>Capture et démo à venir</span>
+          </div>
+        </div>
+      )}
       <div className="project-body">
         <div className="meta">
           <span>{p.tagline}</span>
@@ -294,5 +328,35 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
         </div>
       </div>
     </article>
+  );
+}
+
+function JobCard({ job: x }: { job: Experience }) {
+  return (
+    <li className="job" data-color={x.color}>
+      <div className="job-side">
+        <span className="job-period">{x.period}</span>
+        {x.place && <span className="job-place">{x.place}</span>}
+      </div>
+      <div className="job-body">
+        <p className="job-company">{x.company}</p>
+        <h3>{x.role}</h3>
+        {x.context && <p className="summary">{x.context}</p>}
+        {x.achievements.length > 0 && (
+          <ul className="highlights">
+            {x.achievements.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        )}
+        {x.stack.length > 0 && (
+          <ul className="stack">
+            {x.stack.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </li>
   );
 }

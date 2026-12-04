@@ -8,13 +8,14 @@ export const profile = {
   intro:
     "Je conçois des applications web de bout en bout : interface, API, base de données, tests et mise en production. " +
     "J'aime les produits soignés et le code qui se laisse maintenir.",
+  url: "https://matthias-della-libera.vercel.app",
   github: "https://github.com/GoBwah40",
-  // Destinataire du formulaire de contact (non affiché tel quel sur la page).
   email: "dellalibera40@gmail.com",
   linkedin: "https://www.linkedin.com/in/matthias-della-libera-9b6721174/",
+  cv: "/cv-matthias-della-libera.pdf",
   // Accroche du hero, une par direction artistique.
   headlines: {
-    sobre: "Des applications web complètes, de l'idée à la production.",
+    sobre: "Du Pays basque au code : je fais des produits web soignés, testés, et qui durent.",
     japon: "Construire avec soin, livrer avec calme.",
   },
 };
@@ -24,12 +25,15 @@ export const profile = {
 export const about = {
   paragraphs: [
     "Je viens du Pays basque, et mon chemin vers le code n'a pas été tout droit : j'ai exploré plusieurs voies avant de trouver la mienne. C'est en montant un site WordPress pendant un stage que j'ai découvert la programmation, et je ne l'ai plus lâchée.",
-    "J'ai commencé en autodidacte avec OpenClassrooms, puis je me suis formé chez Simplon, en alternance chez Staffelio, où je suis resté ensuite comme développeur front-end. Depuis 2026, je suis ingénieur full-stack chez Winback Group, à Biarritz. À côté, je continue à construire mes propres projets : une plateforme d'emploi au Japon, des jeux de cartes, des outils pour décider à plusieurs. Je maîtrise aussi Claude et Claude Code, que j'utilise au quotidien pour concevoir, tester et livrer plus vite, sans rien lâcher sur la qualité.",
-    "Passionné de culture japonaise depuis l'adolescence, je pratique aussi le surf, la pala et le foot. Ce qui me guide en développement : des interfaces soignées et accessibles, du code testé qui se laisse maintenir, et des produits qui rendent vraiment service.",
+    "J'ai commencé en autodidacte avec OpenClassrooms, puis je me suis formé chez Simplon, en alternance chez Staffelio, où je suis resté ensuite comme développeur front-end. Depuis 2026, je suis ingénieur full-stack chez Winback Group, à Biarritz.",
+    "À côté, je continue à construire mes propres projets : une plateforme d'emploi au Japon, des jeux de cartes, des outils pour décider à plusieurs.",
+    "Claude Code fait partie de ma façon de travailler : je m'en sers pour cadrer une idée et poser l'architecture, écrire et faire tourner les tests, puis relire chaque changement avant de le livrer. Les choix restent les miens, il m'aide à aller plus loin.",
+    "Passionné de culture japonaise depuis l'adolescence, je pratique aussi le surf, la pala et le foot.",
+    "Ce qui me guide en développement : des interfaces soignées et accessibles, du code testé qui se laisse maintenir, et des produits qui rendent vraiment service.",
   ],
   facts: [
     { label: "Basé à", value: "Tarnos, Landes" },
-    { label: "Disponible", value: "En fin de journée et le week-end" },
+    { label: "Recherche", value: "Missions freelance et collaborations" },
     { label: "Langues", value: "Français, anglais" },
     { label: "Spécialité", value: "TypeScript, Next.js, NestJS" },
   ],
@@ -50,6 +54,61 @@ export const about = {
   ],
 };
 
+export type Experience = {
+  company: string;
+  role: string;
+  period: string;
+  place?: string;
+  context?: string;
+  achievements: string[];
+  stack: string[];
+  color: "sky" | "coral" | "lime" | "lilac";
+};
+
+export const experiences: Experience[] = [
+  {
+    company: "Winback Group",
+    role: "Ingénieur full-stack",
+    period: "2026 – aujourd'hui",
+    place: "Biarritz",
+    context:
+      "Fabricant d'appareils d'électrothérapie et de physiothérapie, vendus aux professionnels de santé dans le monde entier.",
+    achievements: [
+      "Conception et développement d'une application mobile",
+      "Amélioration continue de l'application back-office",
+    ],
+    stack: ["TypeScript", "React", "React Native", "Astro", "NestJS"],
+    color: "sky",
+  },
+  {
+    company: "Staffelio",
+    role: "Développeur front-end",
+    period: "2024 – 2026",
+    context:
+      "Plateforme SaaS de gestion des remplacements pour les établissements de santé et médico-sociaux.",
+    achievements: [
+      "Référent front-end de l'équipe",
+      "Développement et maintenance de l'application mobile et de l'application web",
+      "Création d'outils et de processus pour faciliter la collaboration avec les autres services",
+    ],
+    stack: ["Next.js", "Flutter", "Go", "Scala", "Cypher"],
+    color: "coral",
+  },
+  {
+    company: "Staffelio · Simplon Grand Ouest",
+    role: "Développeur full-stack en alternance",
+    period: "2022 – 2024",
+    achievements: [
+      "Développement et maintenance de l'application mobile et de l'application web",
+      "Mise en place de la clean architecture",
+      "Ajout de tests",
+      "Conception de maquettes",
+    ],
+    stack: ["Next.js", "Flutter", "Go", "Scala", "Cypher"],
+    color: "lime",
+  },
+];
+
 export type Project = {
   slug: string;
   name: string;
@@ -59,7 +118,7 @@ export type Project = {
   /** Technologies, sans numéro de version (« Next.js », pas « Next.js 16 »). */
   stack: string[];
   period: string;
-  image: { src: string; width: number; height: number; alt: string; portrait?: boolean };
+  image?: { src: string; width: number; height: number; alt: string; portrait?: boolean };
   /** Numéral japonais (DA Japon minimal). */
   kanji: string;
   /** Couleur de carte (DA néo-brutaliste). */
@@ -128,7 +187,7 @@ export const projects: Project[] = [
     slug: "deckbuilder",
     kanji: "三",
     color: "lime",
-    sticker: "▶ jouable",
+    sticker: "⚒ en chantier",
     name: "Deckbuilder",
     tagline: "Jeu de cartes roguelike",
     summary:
@@ -142,13 +201,7 @@ export const projects: Project[] = [
     ],
     stack: ["TypeScript", "React", "Vite", "Vitest", "Tailwind", "Claude Code"],
     period: "2024 – 2026",
-    image: {
-      src: "/projects/deckbuilder.jpg",
-      width: 1600,
-      height: 1000,
-      alt: "Écran de combat du deckbuilder",
-    },
-    note: "Démo sur demande",
+    note: "Chantier en cours : ni démo ni capture pour l'instant",
   },
   {
     slug: "night-binder",

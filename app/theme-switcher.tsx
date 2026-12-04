@@ -37,6 +37,20 @@ export function ThemeSwitcher() {
   const [mode, setMode] = useState<ModeId>("system");
   const panelId = useId();
   const ref = useRef<HTMLDivElement>(null);
+  const [scroll, setScroll] = useState({ compact: false, away: false });
+
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const bottom = y + window.innerHeight >= document.documentElement.scrollHeight - 80;
+      setScroll({ compact: y > 120, away: y > last && y > 120 && !bottom });
+      last = y;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // À l'ouverture, relit l'état posé par le script anti-flash (ou par un choix précédent).
   const toggle = () => {
@@ -76,7 +90,12 @@ export function ThemeSwitcher() {
   };
 
   return (
-    <div className="switcher" ref={ref}>
+    <div
+      className="switcher"
+      ref={ref}
+      data-compact={(scroll.compact && !open) || undefined}
+      data-away={(scroll.away && !open) || undefined}
+    >
       {open && (
         <div className="switcher-panel" id={panelId} role="dialog" aria-label="Changer de style">
           <div>
