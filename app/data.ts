@@ -99,7 +99,7 @@ export type Project = {
   /** Technologies, sans numéro de version (« Next.js », pas « Next.js 16 »). */
   stack: string[];
   period: string;
-  image: { src: string; width: number; height: number; alt: string; portrait?: boolean };
+  image?: { src: string; width: number; height: number; alt: string; portrait?: boolean };
   /** Numéral japonais (DA Japon minimal). */
   kanji: string;
   /** Couleur de carte (DA néo-brutaliste). */
@@ -168,7 +168,7 @@ export const projects: Project[] = [
     slug: "deckbuilder",
     kanji: "三",
     color: "lime",
-    sticker: "▶ jouable",
+    sticker: "⚒ en chantier",
     name: "Deckbuilder",
     tagline: "Jeu de cartes roguelike",
     summary:
@@ -182,13 +182,7 @@ export const projects: Project[] = [
     ],
     stack: ["TypeScript", "React", "Vite", "Vitest", "Tailwind", "Claude Code"],
     period: "2024 – 2026",
-    image: {
-      src: "/projects/deckbuilder.jpg",
-      width: 1600,
-      height: 1000,
-      alt: "Écran de combat du deckbuilder",
-    },
-    note: "Démo sur demande",
+    note: "Chantier en cours : ni démo ni capture pour l'instant",
   },
   {
     slug: "night-binder",

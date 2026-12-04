@@ -272,20 +272,29 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
       <div className="project-num" aria-hidden>
         {p.kanji}
       </div>
-      <div className={`shot${p.image.portrait ? " portrait" : ""}`}>
-        <Image
-          src={p.image.src}
-          alt={p.image.alt}
-          width={p.image.width}
-          height={p.image.height}
-          sizes={
-            index === 0
-              ? "(min-width: 1024px) 720px, (min-width: 768px) 480px, 100vw"
-              : "(min-width: 1024px) 600px, (min-width: 768px) 480px, 100vw"
-          }
-          priority={index === 0}
-        />
-      </div>
+      {p.image ? (
+        <div className={`shot${p.image.portrait ? " portrait" : ""}`}>
+          <Image
+            src={p.image.src}
+            alt={p.image.alt}
+            width={p.image.width}
+            height={p.image.height}
+            sizes={
+              index === 0
+                ? "(min-width: 1024px) 720px, (min-width: 768px) 480px, 100vw"
+                : "(min-width: 1024px) 600px, (min-width: 768px) 480px, 100vw"
+            }
+            priority={index === 0}
+          />
+        </div>
+      ) : (
+        <div className="shot">
+          <div className="shot-wip">
+            <span className="shot-wip-title">Chantier en cours</span>
+            <span>Capture et démo à venir</span>
+          </div>
+        </div>
+      )}
       <div className="project-body">
         <div className="meta">
           <span>{p.tagline}</span>
