@@ -26,9 +26,26 @@ const dmMono = DM_Mono({
 
 const fontVars = [geist, geistMono, bricolage, dmMono].map((f) => f.variable).join(" ");
 
+const title = `${profile.name} · ${profile.role}`;
+
 export const metadata: Metadata = {
-  title: `${profile.name} · ${profile.role}`,
+  metadataBase: new URL(profile.url),
+  title,
   description: profile.intro,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title,
+    description: profile.intro,
+    url: "/",
+    siteName: profile.name,
+    type: "website",
+    locale: "fr_FR",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: profile.intro,
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

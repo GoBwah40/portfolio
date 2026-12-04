@@ -8,6 +8,7 @@ export const profile = {
   intro:
     "Je conçois des applications web de bout en bout : interface, API, base de données, tests et mise en production. " +
     "J'aime les produits soignés et le code qui se laisse maintenir.",
+  url: "https://matthias-della-libera.vercel.app",
   github: "https://github.com/GoBwah40",
   // Destinataire du formulaire de contact (non affiché tel quel sur la page).
   email: "dellalibera40@gmail.com",
