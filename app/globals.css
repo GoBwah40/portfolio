@@ -2018,3 +2018,130 @@ body {
     padding-top: 0.25rem;
   }
 }
+
+.jobs {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+}
+.job {
+  display: grid;
+  gap: 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 1.5rem;
+}
+@media (min-width: 768px) {
+  .job {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 2rem;
+    padding: 2rem;
+  }
+}
+.job-side {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+@media (min-width: 768px) {
+  .job-side {
+    flex-direction: column;
+  }
+}
+.job-period {
+  color: var(--accent-text, var(--accent));
+}
+.job-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.job-company {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.job h3 {
+  margin-top: 0.25rem;
+  font-family: var(--f-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+[data-da="japon"] .jobs {
+  margin-top: 0;
+  gap: 0;
+}
+[data-da="japon"] .job {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  padding: 2rem 0;
+}
+[data-da="japon"] .job:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+[data-da="japon"] .job-side,
+[data-da="japon"] .job-company {
+  font-family: var(--f-body);
+  letter-spacing: 0.1em;
+}
+[data-da="japon"] .job-period {
+  font-family: var(--f-display);
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+[data-da="japon"] .job h3 {
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+}
+
+[data-da="brutal"] .jobs {
+  gap: 1.75rem;
+}
+[data-da="brutal"] .job {
+  color: var(--ink);
+  border: 3px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 8px 8px 0 var(--line);
+}
+[data-da="brutal"] .job[data-color="sky"] {
+  background: var(--sky);
+}
+[data-da="brutal"] .job[data-color="coral"] {
+  background: var(--coral);
+}
+[data-da="brutal"] .job[data-color="lime"] {
+  background: var(--lime);
+}
+[data-da="brutal"] .job[data-color="lilac"] {
+  background: var(--lilac);
+}
+[data-da="brutal"] .job-side,
+[data-da="brutal"] .job-period,
+[data-da="brutal"] .job-company {
+  color: var(--ink);
+}
+[data-da="brutal"] .job-period {
+  font-weight: 500;
+}
+[data-da="brutal"] .job h3 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+[data-da="brutal"] .job-body {
+  gap: 0.75rem;
+}
+[data-da="brutal"] .job-body > * {
+  order: 0;
+}

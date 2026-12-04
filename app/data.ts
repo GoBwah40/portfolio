@@ -51,6 +51,45 @@ export const about = {
   ],
 };
 
+export type Experience = {
+  company: string;
+  role: string;
+  period: string;
+  place?: string;
+  context?: string;
+  achievements: string[];
+  stack: string[];
+  color: "sky" | "coral" | "lime" | "lilac";
+};
+
+export const experiences: Experience[] = [
+  {
+    company: "Winback Group",
+    role: "Ingénieur full-stack",
+    period: "2026 – aujourd'hui",
+    place: "Biarritz",
+    achievements: [],
+    stack: [],
+    color: "sky",
+  },
+  {
+    company: "Staffelio",
+    role: "Développeur front-end",
+    period: "2024 – 2026",
+    achievements: [],
+    stack: [],
+    color: "coral",
+  },
+  {
+    company: "Staffelio · Simplon Grand Ouest",
+    role: "Développeur full-stack en alternance",
+    period: "2022 – 2024",
+    achievements: [],
+    stack: [],
+    color: "lime",
+  },
+];
+
 export type Project = {
   slug: string;
   name: string;

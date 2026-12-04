@@ -1,5 +1,13 @@
 import Image from "next/image";
-import { about, firstRepoYear, profile, projects, type Project } from "./data";
+import {
+  about,
+  experiences,
+  firstRepoYear,
+  profile,
+  projects,
+  type Experience,
+  type Project,
+} from "./data";
 import { BrandMark } from "./brand-mark";
 import { ContactForm } from "./contact-form";
 import { ProjectIndex } from "./project-index";
@@ -167,6 +175,20 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="experience" className="section wrap">
+          <h2 className="section-label">
+            <span className="jp" aria-hidden>
+              経歴
+            </span>
+            <span className="jp-sub">Expérience</span>
+          </h2>
+          <ol className="jobs">
+            {experiences.map((x) => (
+              <JobCard key={x.company + x.period} job={x} />
+            ))}
+          </ol>
+        </section>
+
         <section id="projets" className="section wrap">
           <div className="section-side">
             <h2 className="section-label">
@@ -294,5 +316,35 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
         </div>
       </div>
     </article>
+  );
+}
+
+function JobCard({ job: x }: { job: Experience }) {
+  return (
+    <li className="job" data-color={x.color}>
+      <div className="job-side">
+        <span className="job-period">{x.period}</span>
+        {x.place && <span className="job-place">{x.place}</span>}
+      </div>
+      <div className="job-body">
+        <p className="job-company">{x.company}</p>
+        <h3>{x.role}</h3>
+        {x.context && <p className="summary">{x.context}</p>}
+        {x.achievements.length > 0 && (
+          <ul className="highlights">
+            {x.achievements.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        )}
+        {x.stack.length > 0 && (
+          <ul className="stack">
+            {x.stack.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </li>
   );
 }
