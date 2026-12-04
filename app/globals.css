@@ -2296,3 +2296,6 @@ body {
     transition: none;
   }
 }
+[data-da="brutal"] .contact-cv {
+  background: #fff;
+}
