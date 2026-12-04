@@ -2265,3 +2265,34 @@ body {
   font-weight: 800;
   font-size: 1.375rem;
 }
+
+.switcher {
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+.switcher[data-compact] .switcher-toggle {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  justify-content: center;
+}
+.switcher[data-compact] .switcher-label {
+  display: none;
+}
+@media (max-width: 560px) {
+  .switcher[data-compact] .switcher-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .switcher[data-away]:not(:focus-within) {
+    transform: translateY(calc(100% + 1.5rem));
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .switcher {
+    transition: none;
+  }
+}
