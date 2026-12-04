@@ -84,7 +84,10 @@ export default function Home() {
             </h1>
             <p className="hero-intro">{profile.intro}</p>
             <div className="cta">
-              <a href="#projets" className="btn btn-primary">
+              <a href="#contact" className="btn btn-primary">
+                Proposer une mission
+              </a>
+              <a href="#projets" className="btn">
                 Voir les projets
               </a>
               <a href={profile.github} className="btn" {...external}>
@@ -238,8 +241,8 @@ export default function Home() {
                 <span className="only-brutal">On construit un truc ?</span>
               </h2>
               <p>
-                Une question sur un projet, ou envie de voir le code d&apos;un dépôt privé ?
-                Écris-moi ici.
+                Une mission freelance, une collaboration, ou envie de voir le code d&apos;un dépôt
+                privé ? Écris-moi ici.
               </p>
               <ContactForm fallbackEmail={profile.email} />
               <ul>

@@ -15,7 +15,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/matthias-della-libera-9b6721174/",
   // Accroche du hero, une par direction artistique.
   headlines: {
-    sobre: "Des applications web complètes, de l'idée à la production.",
+    sobre: "Du Pays basque au code : je fais des produits web soignés, testés, et qui durent.",
     japon: "Construire avec soin, livrer avec calme.",
   },
 };
@@ -30,7 +30,7 @@ export const about = {
   ],
   facts: [
     { label: "Basé à", value: "Tarnos, Landes" },
-    { label: "Disponible", value: "En fin de journée et le week-end" },
+    { label: "Recherche", value: "Missions freelance et collaborations" },
     { label: "Langues", value: "Français, anglais" },
     { label: "Spécialité", value: "TypeScript, Next.js, NestJS" },
   ],
