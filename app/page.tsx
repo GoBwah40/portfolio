@@ -37,9 +37,10 @@ const stackMarquee = [
 
 export default function Home() {
   const contacts = [
-    { label: "GitHub", href: profile.github },
-    profile.linkedin && { label: "LinkedIn", href: profile.linkedin },
-  ].filter(Boolean) as { label: string; href: string }[];
+    { label: profile.email, href: `mailto:${profile.email}`, external: false },
+    { label: "GitHub", href: profile.github, external: true },
+    profile.linkedin && { label: "LinkedIn", href: profile.linkedin, external: true },
+  ].filter(Boolean) as { label: string; href: string; external: boolean }[];
 
   return (
     <>
@@ -90,8 +91,8 @@ export default function Home() {
               <a href="#projets" className="btn">
                 Voir les projets
               </a>
-              <a href={profile.github} className="btn" {...external}>
-                GitHub
+              <a href={profile.cv} className="btn" download>
+                Télécharger mon CV
               </a>
             </div>
           </div>
@@ -248,12 +249,15 @@ export default function Home() {
               <ul>
                 {contacts.map((c) => (
                   <li key={c.href}>
-                    <a href={c.href} className="link" {...external}>
+                    <a href={c.href} className="link" {...(c.external ? external : {})}>
                       {c.label}
                     </a>
                   </li>
                 ))}
               </ul>
+              <a href={profile.cv} className="btn contact-cv" download>
+                Télécharger mon CV
+              </a>
             </div>
           </div>
           <p className="footer">© 2026 {profile.name}</p>

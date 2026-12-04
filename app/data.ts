@@ -10,9 +10,9 @@ export const profile = {
     "J'aime les produits soignés et le code qui se laisse maintenir.",
   url: "https://matthias-della-libera.vercel.app",
   github: "https://github.com/GoBwah40",
-  // Destinataire du formulaire de contact (non affiché tel quel sur la page).
   email: "dellalibera40@gmail.com",
   linkedin: "https://www.linkedin.com/in/matthias-della-libera-9b6721174/",
+  cv: "/cv-matthias-della-libera.pdf",
   // Accroche du hero, une par direction artistique.
   headlines: {
     sobre: "Du Pays basque au code : je fais des produits web soignés, testés, et qui durent.",
