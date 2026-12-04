@@ -12,6 +12,7 @@ import { BrandMark } from "./brand-mark";
 import { ContactForm } from "./contact-form";
 import { ProjectIndex } from "./project-index";
 import { ThemeSwitcher } from "./theme-switcher";
+import { TimelineScroll } from "./timeline-scroll";
 
 const techCount = new Set(projects.flatMap((p) => p.stack)).size;
 const figures = [
@@ -159,12 +160,7 @@ export default function Home() {
                   </div>
                 ))}
               </dl>
-              <div
-                className="about-timeline-scroll"
-                role="region"
-                aria-label="Parcours"
-                tabIndex={0}
-              >
+              <TimelineScroll label="Parcours">
                 <ol className="about-timeline">
                   {about.timeline.map((t) => (
                     <li key={t.what}>
@@ -174,7 +170,7 @@ export default function Home() {
                     </li>
                   ))}
                 </ol>
-              </div>
+              </TimelineScroll>
             </div>
           </div>
         </section>

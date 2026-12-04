@@ -2003,7 +2003,7 @@ body {
     padding-left: 2rem;
     border-left: 1px solid var(--line);
   }
-  .about-timeline-scroll {
+  .about-timeline-wrap {
     grid-area: timeline;
     border-top: 1px solid var(--line);
     padding-top: 1.75rem;
@@ -2013,7 +2013,7 @@ body {
     border-left: 0;
     gap: 0.875rem;
   }
-  [data-da="brutal"] .about-timeline-scroll {
+  [data-da="brutal"] .about-timeline-wrap {
     border-top: 0;
     padding-top: 0.25rem;
   }
@@ -2148,4 +2148,75 @@ body {
 
 .contact-cv {
   margin-top: 1.75rem;
+}
+
+.about-timeline-wrap {
+  min-width: 0;
+}
+.about-timeline-wrap .about-timeline-scroll {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent
+  );
+}
+.about-timeline-wrap[data-overflow]:not([data-at-start]) .about-timeline-scroll {
+  --fade-start: 3rem;
+}
+.about-timeline-wrap[data-overflow]:not([data-at-end]) .about-timeline-scroll {
+  --fade-end: 3rem;
+}
+.timeline-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.timeline-nav button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 1rem;
+  transition:
+    border-color 0.15s,
+    opacity 0.15s;
+}
+.timeline-nav button:hover:not(:disabled) {
+  border-color: var(--fg);
+}
+.timeline-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+[data-da="japon"] .timeline-nav button {
+  border-radius: 0;
+  background: none;
+}
+[data-da="brutal"] .timeline-nav button {
+  border: 3px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--line);
+  font-weight: 800;
+}
+@media (min-width: 1024px) {
+  .about-timeline {
+    width: auto;
+  }
+  .about-timeline li {
+    flex: 1 0 10.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  [data-da="japon"] .about-timeline li {
+    flex-basis: 9.5rem;
+  }
 }
