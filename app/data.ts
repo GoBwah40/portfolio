@@ -71,24 +71,40 @@ export const experiences: Experience[] = [
     role: "Ingénieur full-stack",
     period: "2026 – aujourd'hui",
     place: "Biarritz",
-    achievements: [],
-    stack: [],
+    context:
+      "Fabricant d'appareils d'électrothérapie et de physiothérapie, vendus aux professionnels de santé dans le monde entier.",
+    achievements: [
+      "Conception et développement d'une application mobile",
+      "Amélioration continue de l'application back-office",
+    ],
+    stack: ["TypeScript", "React", "React Native", "Astro", "NestJS"],
     color: "sky",
   },
   {
     company: "Staffelio",
     role: "Développeur front-end",
     period: "2024 – 2026",
-    achievements: [],
-    stack: [],
+    context:
+      "Plateforme SaaS de gestion des remplacements pour les établissements de santé et médico-sociaux.",
+    achievements: [
+      "Référent front-end de l'équipe",
+      "Développement et maintenance de l'application mobile et de l'application web",
+      "Création d'outils et de processus pour faciliter la collaboration avec les autres services",
+    ],
+    stack: ["Next.js", "Flutter", "Go", "Scala", "Cypher"],
     color: "coral",
   },
   {
     company: "Staffelio · Simplon Grand Ouest",
     role: "Développeur full-stack en alternance",
     period: "2022 – 2024",
-    achievements: [],
-    stack: [],
+    achievements: [
+      "Développement et maintenance de l'application mobile et de l'application web",
+      "Mise en place de la clean architecture",
+      "Ajout de tests",
+      "Conception de maquettes",
+    ],
+    stack: ["Next.js", "Flutter", "Go", "Scala", "Cypher"],
     color: "lime",
   },
 ];
